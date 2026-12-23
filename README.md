@@ -1,0 +1,63 @@
+# Mantra Svara for Obsidian
+
+Select a verse and apply the Mantra Svara font to the whole passage in one step. Each block has its own font size. All four font styles are embedded and work offline.
+
+## Install
+
+1. Download and extract the [source ZIP](https://github.com/popovoleksandr/obsidian-mantra-svara-plugin/archive/refs/heads/main.zip), or clone this repository. In the project folder, run `python3 build.py` with Python 3.
+2. Unzip `build/mantra-svara.zip` into your vault's `.obsidian/plugins/` folder. The file `.obsidian/plugins/mantra-svara/main.js` should sit beside `manifest.json` and `styles.css`.
+3. Restart Obsidian. Under **Settings → Community plugins**, allow community plugins and enable **Mantra Svara**.
+
+No system font, separate CSS snippet, note properties or Keyman installation is required. If you previously enabled a note-wide font snippet, switch it off to limit the font to selections.
+
+## Format a verse
+
+Select one or more lines in an editable Markdown note, then right-click.
+
+| Menu | Command palette | Result |
+| --- | --- | --- |
+| **Format → Mantra** | **Mantra Svara: Toggle mantra** | Wrap the selection in one block. Run it again inside a block to remove the opening and closing lines. |
+| **Insert → Mantra block** | **Mantra Svara: Insert mantra block** | Put the selection in a new block, or start an empty block at the cursor. |
+
+Selecting part of a paragraph puts that passage on its own lines. The plugin preserves spaces and blank lines inside the verse. Use Undo to reverse the edit.
+
+On mobile, use the [command palette](https://obsidian.md/help/command-palette) or add the commands to the mobile toolbar. The exact desktop submenus depend on Obsidian's menu structure.
+
+## Change the size
+
+Open **Settings → Mantra Svara → Default font size (px)**. Enter a positive number and check the preview. Obsidian saves the value for this vault. The reset button restores 24 px.
+
+Both commands write the current default into the opening line of a [Markdown fenced block](https://obsidian.md/help/syntax).
+
+```md
+~~~mantra-svara size=24px
+o⁴ ā²⁰
+to˹yā˺2i
+ā̂̂ р̣̌
+~~~
+```
+
+Edit the opening line in Live Preview or Source mode. A block with `size=24px` stays at 24 px when you change the default. To have a block follow the plugin setting, remove the size and leave just `~~~mantra-svara` on the opening line.
+
+Use the same number of tildes on both lines. The plugin adds extra tildes when needed to enclose a verse that contains them.
+
+Block content is literal, including any Markdown. The text remains searchable Unicode. If the plugin is disabled, the passage displays as a standard code block. Earlier `mantra` blocks and inline Mantra Svara spans still display. To convert an old inline passage, select the whole phrase and choose **Insert → Mantra block**. The plugin leaves existing notes alone until you edit them.
+
+The font moves superscript digits above the preceding letter, including those in m². Keep overlined syllables together in one script and style, on one line.
+
+The plugin handles display. For typing the Unicode characters, see the [Mantra Svara keyboards](https://github.com/popovoleksandr/keyman-mantra-svara).
+
+## Build and test
+
+From the project root, run the following commands with Python 3 and Node.js 20 or newer.
+
+```sh
+python3 build.py
+node tests/plugin.test.js
+```
+
+The build uses the Python standard library and writes an installable `build/mantra-svara/` folder and ZIP. Obsidian supplies the Obsidian and CodeMirror modules at runtime. See [fonts](fonts/README.md) to update the embedded files.
+
+## License
+
+The plugin is [MIT](LICENSE.md). The Mantra Svara fonts are derived from Gentium Plus by SIL International and distributed under the [SIL Open Font License 1.1](fonts/OFL.txt).

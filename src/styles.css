@@ -1,0 +1,25 @@
+span.mantra-svara-inline,
+.mantra-svara-block,
+.markdown-source-view.mod-cm6 .cm-line.mantra-svara-line {
+  font-family: "Mantra Svara", var(--font-text);
+  letter-spacing: normal;
+}
+
+.mantra-svara-block,
+.markdown-source-view.mod-cm6 .cm-line.mantra-svara-line {
+  font-size: var(--mantra-svara-size, var(--mantra-svara-default-size, 24px));
+  line-height: 1.8;
+}
+
+.setting-item-control input.mantra-svara-size-input {
+  width: 6em;
+}
+
+.mantra-svara-block {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--size-4-3) var(--size-4-4);
+  border-radius: var(--code-radius);
+  background: var(--code-background);
+  color: var(--text-normal);
+}

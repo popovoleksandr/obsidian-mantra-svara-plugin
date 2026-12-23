@@ -49,14 +49,17 @@ The font moves superscript digits above the preceding letter, including those in
 
 ## Build and test
 
-From the project root, run the following commands with Python 3 and Node.js 20 or newer.
+To reproduce the release’s `main.js` and run the tests, use Node.js 20 or newer with npm from the project root.
 
 ```sh
-python3 build.py
-node tests/plugin.test.js
+npm ci
+npm run build
+npm test
 ```
 
-The build uses the Python standard library and writes an installable `build/mantra-svara/` folder and ZIP. Obsidian supplies the Obsidian and CodeMirror modules at runtime. See [fonts](fonts/README.md) to update the embedded files.
+The plugin uses plain JavaScript. The build copies `src/main.js` to `main.js` in the project root. Obsidian supplies the Obsidian and CodeMirror modules at runtime.
+
+To build the complete plugin, run `python3 build.py`. This standalone step uses the Python standard library to package the same JavaScript, manifest and stylesheet with all four fonts in `build/mantra-svara/` and `build/mantra-svara.zip`. See [fonts](fonts/README.md) to update the embedded files.
 
 ## License
 

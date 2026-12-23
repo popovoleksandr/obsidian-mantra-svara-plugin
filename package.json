@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-mantra-svara-plugin",
+  "version": "1.2.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/plugin.test.js"
+  }
+}

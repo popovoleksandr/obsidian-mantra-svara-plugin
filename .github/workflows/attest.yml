@@ -33,8 +33,12 @@ jobs:
           tag="refs/tags/$version"
           git diff --exit-code "$tag" HEAD -- . ':(exclude).github/workflows'
           git switch --detach "$tag"
+          test "$(jq -er '.version' package.json)" = "$version"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm test
           python3 build.py
-          node tests/plugin.test.js
+          cmp main.js build/mantra-svara/main.js
 
       - name: Compare each build output with its published asset
         env:

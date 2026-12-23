@@ -1,3 +1,5 @@
 /build/
+/main.js
+/node_modules/
 __pycache__/
 .DS_Store

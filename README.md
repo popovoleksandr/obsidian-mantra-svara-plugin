@@ -2,6 +2,8 @@
 
 Select a verse and apply the Mantra Svara font to the whole passage in one step. Each block has its own font size. All four font styles are embedded and work offline.
 
+Paste a verse or use the [Mantra Svara keyboards for Keyman](https://github.com/popovoleksandr/keyman-mantra-svara) to type svaras in Latin (IAST), Russian or Ukrainian.
+
 ## Install
 
 1. Download and extract the [source ZIP](https://github.com/popovoleksandr/obsidian-mantra-svara-plugin/archive/refs/heads/main.zip), or clone this repository. In the project folder, run `python3 build.py` with Python 3.
@@ -44,8 +46,6 @@ Use the same number of tildes on both lines. The plugin adds extra tildes when n
 Block content is literal, including any Markdown. The text remains searchable Unicode. If the plugin is disabled, the passage displays as a standard code block. Earlier `mantra` blocks and inline Mantra Svara spans still display. To convert an old inline passage, select the whole phrase and choose **Insert → Mantra block**. The plugin leaves existing notes alone until you edit them.
 
 The font moves superscript digits above the preceding letter, including those in m². Keep overlined syllables together in one script and style, on one line.
-
-The plugin handles display. For typing the Unicode characters, see the [Mantra Svara keyboards](https://github.com/popovoleksandr/keyman-mantra-svara).
 
 ## Build and test
 

@@ -1,0 +1,57 @@
+name: Attest release assets
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  attest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the release tag and rebuild the plugin
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(jq -er '.version' manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "${RELEASE_TAG:-$version}" = "$version"
+
+          # A manual run can cover a release that predates this workflow.
+          # Require identical source before building from the actual tag.
+          tag="refs/tags/$version"
+          git diff --exit-code "$tag" HEAD -- . ':(exclude).github/workflows'
+          git switch --detach "$tag"
+          python3 build.py
+          node tests/plugin.test.js
+
+      - name: Compare each build output with its published asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er '.version' manifest.json)
+          gh release download "$version" --repo "$GITHUB_REPOSITORY" \
+            --pattern main.js --pattern styles.css --pattern manifest.json \
+            --dir "$RUNNER_TEMP/published"
+          for file in main.js styles.css manifest.json; do
+            cmp "build/mantra-svara/$file" "$RUNNER_TEMP/published/$file"
+          done
+
+      - name: Attest verified build outputs
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            build/mantra-svara/main.js
+            build/mantra-svara/styles.css
+            build/mantra-svara/manifest.json

@@ -14,7 +14,7 @@ const modules = {
     "@codemirror/language": {}
 };
 const entry = {};
-vm.runInNewContext(fs.readFileSync(require.resolve("../src/main.js"), "utf8"), {
+vm.runInNewContext(fs.readFileSync(require.resolve("../src/plugin.js"), "utf8"), {
     module: entry, require: id => modules[id]
 });
 const plugin = new entry.exports();

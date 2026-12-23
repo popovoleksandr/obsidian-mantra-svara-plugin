@@ -1,4 +1,4 @@
-// Mantra Svara. Copyright (c) 2026 Oleksandr Popov (Ananta Rāma dāsa). MIT.
+// Mantra Svara __VERSION__. Copyright (c) 2026 Oleksandr Popov (Ananta Rāma dāsa). MIT.
 "use strict";
 
 const { Plugin, PluginSettingTab, Setting, Notice, editorLivePreviewField } = require("obsidian");

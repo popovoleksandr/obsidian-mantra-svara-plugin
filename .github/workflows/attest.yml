@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check the release tag and rebuild the plugin
+      - name: Check the release tag and package version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
@@ -34,11 +34,19 @@ jobs:
           git diff --exit-code "$tag" HEAD -- . ':(exclude).github/workflows'
           git switch --detach "$tag"
           test "$(jq -er '.version' package.json)" = "$version"
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build
-          npm test
+
+      - name: Reproduce the plugin without any prebuilt main.js or styles.css
+        run: |
+          source_dir=$(mktemp -d)
+          git archive HEAD | tar -x -C "$source_dir" --exclude=main.js --exclude=styles.css
+          (
+            cd "$source_dir"
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run build
+            npm test
+          )
           python3 build.py
-          cmp main.js build/mantra-svara/main.js
+          cmp "$source_dir/main.js" build/mantra-svara/main.js
 
       - name: Compare each build output with its published asset
         env:

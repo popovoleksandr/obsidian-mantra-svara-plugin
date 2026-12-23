@@ -57,7 +57,7 @@ npm run build
 npm test
 ```
 
-The plugin uses plain JavaScript. The build copies `src/main.js` to `main.js` in the project root. Obsidian supplies the Obsidian and CodeMirror modules at runtime.
+The build reads `src/plugin.js`, fills in the version in the copyright header and writes `main.js` at the project root. It needs no external packages. Obsidian supplies the Obsidian and CodeMirror modules at runtime.
 
 To build the complete plugin, run `python3 build.py`. This standalone step uses the Python standard library to package the same JavaScript, manifest and stylesheet with all four fonts in `build/mantra-svara/` and `build/mantra-svara.zip`. See [fonts](fonts/README.md) to update the embedded files.
 

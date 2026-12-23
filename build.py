@@ -7,12 +7,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-PLUGIN = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["id"]
+MANIFEST = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+PLUGIN = MANIFEST["id"]
 OUTPUT = ROOT / "build" / PLUGIN
 
 
 def stylesheet():
-    yield (ROOT / "src/styles.css").read_text(encoding="utf-8")
+    yield (ROOT / "src/plugin.css").read_text(encoding="utf-8")
     yield "/*\n" + (FONTS / "OFL.txt").read_text(encoding="utf-8") + "\n*/\n"
     for face, weight, style in (
         ("Regular", 400, "normal"),
@@ -35,8 +36,10 @@ def stylesheet():
 def build():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     copyfile(ROOT / "manifest.json", OUTPUT / "manifest.json")
-    copyfile(ROOT / "src/main.js", OUTPUT / "main.js")
-    (OUTPUT / "styles.css").write_text("\n".join(stylesheet()), encoding="utf-8")
+    source = (ROOT / "src/plugin.js").read_text(encoding="utf-8")
+    script = source.replace("__VERSION__", MANIFEST["version"], 1)
+    (OUTPUT / "main.js").write_bytes(script.encode("utf-8"))
+    (OUTPUT / "styles.css").write_bytes("\n".join(stylesheet()).encode("utf-8"))
     archive = OUTPUT.with_suffix(".zip")
     with ZipFile(archive, "w", compression=ZIP_DEFLATED) as package:
         for name in ("manifest.json", "main.js", "styles.css"):

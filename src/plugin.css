@@ -1,7 +1,8 @@
 span.mantra-svara-inline,
 .mantra-svara-block,
 .markdown-source-view.mod-cm6 .cm-line.mantra-svara-line {
-  font-family: "Mantra Svara", var(--font-text);
+  /* Each syllable takes the first font that has its letters and marks. */
+  font-family: "Mantra Svara", "Mantra Svara Devanagari", "Mantra Svara Bengali", var(--font-text);
   letter-spacing: normal;
 }
 

@@ -1,0 +1,10 @@
+Mantra Svara Devanagari and Mantra Svara Bengali are changed versions of
+Noto Serif Devanagari and Noto Serif Bengali.
+
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+Svara marks from Gentium Plus copyright (c) 2003-2023 SIL International.
+Changes for Mantra Svara copyright (c) 2026 Oleksandr Popov.
+
+They are licensed under the SIL Open Font License, Version 1.1, the license
+copied in this file for Mantra Svara.

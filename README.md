@@ -1,8 +1,8 @@
 # Mantra Svara for Obsidian
 
-Select a verse and apply the Mantra Svara font to the whole passage in one step. Each block has its own font size. All four font styles are embedded and work offline.
+Select a verse and apply the Mantra Svara fonts to the whole passage in one step. Each block has its own font size. The fonts are embedded and work offline: Mantra Svara in four styles for transliteration, and Mantra Svara Devanagari and Mantra Svara Bengali for those scripts.
 
-Paste a verse or use the [Mantra Svara keyboards for Keyman](https://github.com/popovoleksandr/keyman-mantra-svara) to type svaras in Latin (IAST), Russian or Ukrainian.
+Paste a verse or use the [Mantra Svara keyboards for Keyman](https://github.com/popovoleksandr/keyman-mantra-svara) to type svaras in Latin (IAST), Russian or Ukrainian transliteration, in Devanagari or in Bengali script.
 
 ## Install
 
@@ -24,6 +24,12 @@ Select one or more lines in an editable Markdown note, then right-click.
 Selecting part of a paragraph puts that passage on its own lines. The plugin preserves spaces and blank lines inside the verse. Use Undo to reverse the edit.
 
 On mobile, use the [command palette](https://obsidian.md/help/command-palette) or add the commands to the mobile toolbar. The exact desktop submenus depend on Obsidian's menu structure.
+
+## Devanagari and Bengali
+
+The Hindi and Bengali keyboards put the svara marks of the transliteration after Devanagari and Bengali letters. Ordinary fonts of these scripts cannot draw that: the mark shows as an empty box or lands on its letter in the wrong place. Inside a mantra block the plugin draws it with Mantra Svara Devanagari or Mantra Svara Bengali.
+
+You do not choose between the fonts. A block may mix transliteration, Devanagari and Bengali, and each syllable is drawn with the font that has its letters. Text outside a mantra block keeps the font of the note, so put every line with such svaras in a block.
 
 ## Change the size
 
@@ -59,8 +65,8 @@ npm test
 
 The build reads `src/plugin.js`, fills in the version in the copyright header and writes `main.js` at the project root. It needs no external packages. Obsidian supplies the Obsidian and CodeMirror modules at runtime.
 
-To build the complete plugin, run `python3 build.py`. This standalone step uses the Python standard library to package the same JavaScript, manifest and stylesheet with all four fonts in `build/mantra-svara/` and `build/mantra-svara.zip`. See [fonts](fonts/README.md) to update the embedded files.
+To build the complete plugin, run `python3 build.py`. This standalone step uses the Python standard library to package the same JavaScript, manifest and stylesheet with all eight font files in `build/mantra-svara/` and `build/mantra-svara.zip`. See [fonts](fonts/README.md) to update the embedded files.
 
 ## License
 
-The plugin is [MIT](LICENSE.md). The Mantra Svara fonts are derived from Gentium Plus by SIL International and distributed under the [SIL Open Font License 1.1](fonts/OFL.txt).
+The plugin is [MIT](LICENSE.md). The fonts are distributed under the [SIL Open Font License 1.1](fonts/OFL.txt): Mantra Svara is derived from Gentium Plus by SIL International, and Mantra Svara Devanagari and Mantra Svara Bengali from Noto Serif Devanagari and Noto Serif Bengali by the Noto Project Authors, with [their own copyright lines](fonts/NOTICE.txt).

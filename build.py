@@ -10,21 +10,29 @@ FONTS = ROOT / "fonts"
 MANIFEST = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
 PLUGIN = MANIFEST["id"]
 OUTPUT = ROOT / "build" / PLUGIN
+# The embedded fonts: file, family, weight and style. Mantra Svara has the Latin
+# and Cyrillic letters; the other two have the letters of their script.
+FACES = (
+    ("MantraSvara-Regular", "Mantra Svara", 400, "normal"),
+    ("MantraSvara-Italic", "Mantra Svara", 400, "italic"),
+    ("MantraSvara-Bold", "Mantra Svara", 700, "normal"),
+    ("MantraSvara-BoldItalic", "Mantra Svara", 700, "italic"),
+    ("MantraSvaraDevanagari-Regular", "Mantra Svara Devanagari", 400, "normal"),
+    ("MantraSvaraDevanagari-Bold", "Mantra Svara Devanagari", 700, "normal"),
+    ("MantraSvaraBengali-Regular", "Mantra Svara Bengali", 400, "normal"),
+    ("MantraSvaraBengali-Bold", "Mantra Svara Bengali", 700, "normal"),
+)
 
 
 def stylesheet():
     yield (ROOT / "src/plugin.css").read_text(encoding="utf-8")
     yield "/*\n" + (FONTS / "OFL.txt").read_text(encoding="utf-8") + "\n*/\n"
-    for face, weight, style in (
-        ("Regular", 400, "normal"),
-        ("Italic", 400, "italic"),
-        ("Bold", 700, "normal"),
-        ("BoldItalic", 700, "italic"),
-    ):
-        font = (FONTS / f"MantraSvara-{face}.woff2").read_bytes()
+    yield "/*\n" + (FONTS / "NOTICE.txt").read_text(encoding="utf-8") + "*/\n"
+    for file, family, weight, style in FACES:
+        font = (FONTS / f"{file}.woff2").read_bytes()
         data = base64.b64encode(font).decode("ascii")
         yield f"""@font-face {{
-  font-family: "Mantra Svara";
+  font-family: "{family}";
   font-style: {style};
   font-weight: {weight};
   font-display: swap;
